@@ -79,5 +79,9 @@ export const useCarrinhoContext = () => {
     adicionarProduto,
     removerProduto,
     removerProdutoCarrinho,
+    quantidade,
+    setQuantidade,
+    valorTotal,
+    setValorTotal
   };
 };
