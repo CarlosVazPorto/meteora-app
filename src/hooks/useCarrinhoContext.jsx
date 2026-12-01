@@ -56,6 +56,23 @@ export const useCarrinhoContext = () => {
     setCarrinho(produto);
   };
 
+  useEffect(() => {
+    const { quantidadeTemp, totalTemp } = carrinho.reduce(
+      (acumulador, produto) => (
+        {
+          quantidadeTemp: acumulador.quantidadeTemp + produto.quantidade,
+          totalTemp: acumulador.totalTemp + (produto.preco * produto.quantidade),
+        }
+      ),
+      { 
+        quantidadeTemp: 0, 
+        totalTemp: 0, 
+      }
+    );
+    setQuantidade(quantidadeTemp);
+    setValorTotal(totalTemp);
+  }, [carrinho, setQuantidade, setValorTotal]);
+
   return {
     carrinho,
     setCarrinho,
