@@ -1,14 +1,17 @@
 import { useContext, useEffect, useMemo } from "react";
 import { CarrinhoContext } from "@/context/CarrinhoContext";
+import {
+  ADD_PRODUTO,
+  REMOVE_PRODUTO,
+  UPDATE_QUANTIDADE,
+} from "@/reducers/carrinhoReducer";
 
 export const useCarrinhoContext = () => {
   const { 
     carrinho, 
-    setCarrinho, 
+    dispatch,
     quantidade, 
-    setQuantidade, 
     valorTotal, 
-    setValorTotal 
   } = useContext(CarrinhoContext);
 
   function mudarQuantidade(id, quantidade) {
