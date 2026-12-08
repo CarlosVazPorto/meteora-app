@@ -29,13 +29,6 @@ export const useCarrinhoContext = () => {
     valorTotal, 
   } = useContext(CarrinhoContext);
 
-  function mudarQuantidade(id, quantidade) {
-    return carrinho.map((itemDoCarrinho) => {
-      if (itemDoCarrinho.id === id) itemDoCarrinho.quantidade += quantidade;
-      return itemDoCarrinho;
-    });
-  };
-
   function adicionarProduto(novoProduto) {
     const temOProduto = carrinho.some(
       (itemDoCarrinho) => itemDoCarrinho.id === novoProduto.id
