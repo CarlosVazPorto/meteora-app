@@ -44,8 +44,7 @@ export const useCarrinhoContext = () => {
   };
 
   function removerProdutoCarrinho(id) {
-    const produto = carrinho.filter((itemDoCarrinho) => itemDoCarrinho.id !== id);
-    setCarrinho(produto);
+    dispatch(removeProdutoAction(id));
   };
 
   const { quantidadeTemp, totalTemp } = useMemo(() => {
