@@ -6,6 +6,21 @@ import {
   UPDATE_QUANTIDADE,
 } from "@/reducers/carrinhoReducer";
 
+const addProdutoAction = (novoProduto) => ({
+  type: ADD_PRODUTO,
+  payload: novoProduto,
+});
+
+const removeProdutoAction = (produtoId) => ({
+  type: REMOVE_PRODUTO,
+  payload: produtoId,
+});
+
+const updateQuantidadeAction = (produtoId, quantidade) => ({
+  type: UPDATE_QUANTIDADE,
+  payload: { produtoId, quantidade },
+});
+
 export const useCarrinhoContext = () => {
   const { 
     carrinho, 
