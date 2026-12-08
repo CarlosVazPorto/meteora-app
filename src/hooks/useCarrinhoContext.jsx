@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo } from "react";
+import { useContext } from "react";
 import { CarrinhoContext } from "@/context/CarrinhoContext";
 import {
   ADD_PRODUTO,
