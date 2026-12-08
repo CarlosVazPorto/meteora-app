@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useMemo } from "react";
 import { CarrinhoContext } from "@/context/CarrinhoContext";
 
 export const useCarrinhoContext = () => {
@@ -56,22 +56,24 @@ export const useCarrinhoContext = () => {
     setCarrinho(produto);
   };
 
-  useEffect(() => {
-    const { quantidadeTemp, totalTemp } = carrinho.reduce(
-      (acumulador, produto) => (
-        {
-          quantidadeTemp: acumulador.quantidadeTemp + produto.quantidade,
-          totalTemp: acumulador.totalTemp + (produto.preco * produto.quantidade),
-        }
-      ),
+  const { quantidadeTemp, totalTemp } = useMemo(() => {
+    return carrinho.reduce(
+    (acumulador, produto) => (
+      {
+        quantidadeTemp: acumulador.quantidadeTemp + produto.quantidade,
+        totalTemp: acumulador.totalTemp + (produto.preco * produto.quantidade),
+      }),
       { 
         quantidadeTemp: 0, 
         totalTemp: 0, 
       }
     );
+  }, [carrinho]);
+
+  useEffect(() => {
     setQuantidade(quantidadeTemp);
     setValorTotal(totalTemp);
-  }, [carrinho, setQuantidade, setValorTotal]);
+  });
 
   return {
     carrinho,
