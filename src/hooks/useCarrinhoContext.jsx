@@ -31,22 +31,17 @@ export const useCarrinhoContext = () => {
 
   function adicionarProduto(novoProduto) {
     dispatch(addProdutoAction(novoProduto));
-  }
+  };
 
   function removerProduto(id) {
-    const produto = carrinho.find((itemDoCarrinho) => itemDoCarrinho.id === id);
-    const ehUltimaUnidade = produto.quantidade === 1;
+    const produto = carrinho.find((item) => item.id === id);
 
-    if (ehUltimaUnidade) {
-      return setCarrinho((carrinhoAnterior) =>
-        carrinhoAnterior.filter((itemDoCarrinho) => itemDoCarrinho.id !== id),
-      );
+    if (produto && produto.quantidade > 1) {
+      dispatch(updateQuantidadeAction(id, produto.quantidade - 1));
+    } else {
+      dispatch(removeProdutoAction(id));
     }
-
-    const carrinhoAtualizado = mudarQuantidade(id, -1);
-    
-    setCarrinho([...carrinhoAtualizado]);
-  }
+  };
 
   function removerProdutoCarrinho(id) {
     const produto = carrinho.filter((itemDoCarrinho) => itemDoCarrinho.id !== id);
