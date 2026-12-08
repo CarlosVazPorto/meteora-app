@@ -47,34 +47,12 @@ export const useCarrinhoContext = () => {
     dispatch(removeProdutoAction(id));
   };
 
-  const { quantidadeTemp, totalTemp } = useMemo(() => {
-    return carrinho.reduce(
-    (acumulador, produto) => (
-      {
-        quantidadeTemp: acumulador.quantidadeTemp + produto.quantidade,
-        totalTemp: acumulador.totalTemp + (produto.preco * produto.quantidade),
-      }),
-      { 
-        quantidadeTemp: 0, 
-        totalTemp: 0, 
-      }
-    );
-  }, [carrinho]);
-
-  useEffect(() => {
-    setQuantidade(quantidadeTemp);
-    setValorTotal(totalTemp);
-  });
-
   return {
     carrinho,
-    setCarrinho,
     adicionarProduto,
     removerProduto,
     removerProdutoCarrinho,
     quantidade,
-    setQuantidade,
     valorTotal,
-    setValorTotal
   };
 };
